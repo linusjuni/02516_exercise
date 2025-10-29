@@ -15,9 +15,10 @@ from torchsummary import summary
 import torch.optim as optim
 from time import time
 from lib.model.EncDecModel import EncDec
-from lib.model.DilatedNetModel import DilatedNet
-from lib.model.UNetModel import UNet, UNet2
+#from lib.model.DilatedNetModel import DilatedNet
+#from lib.model.UNetModel import UNet, UNet2
 from lib.losses import BCELoss, DiceLoss, FocalLoss, BCELoss_TotalVariation
+from lib.dataset.PhCDataset import PhC
 
 # Dataset
 size = 128
@@ -40,7 +41,7 @@ print(f"Loaded {len(trainset)} training images")
 print(f"Loaded {len(testset)} test images")
 
 # Training setup
-device = ...
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = EncDec().to(device)
 #model = UNet().to(device) # TODO
 #model = UNet2().to(device) # TODO
@@ -88,5 +89,6 @@ for epoch in range(epochs):
     print(f' - loss: {avg_loss}')
 
 # Save the model
-torch.save(model, ....)
+os.makedirs('saved_models', exist_ok=True)
+torch.save(model, 'saved_models/encdec_model.pt')
 print("Training has finished!")
